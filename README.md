@@ -90,3 +90,31 @@ All orange books: https://www.workbuddy.cn/space/d/YcllWXknAUoMk6lFSWdfbI
 [MIT License](LICENSE) — free to use, copy, modify, and distribute, including commercially. Attribution appreciated but not required.
 
 **More from Huashu:** [Bird Album](https://birdalbum.com/?utm_source=github&utm_medium=readme&utm_campaign=footer-loop-engineering-orange-book), an illustration of every bird species · [Sea Album](https://seaalbum.com/en/?utm_source=github&utm_medium=readme&utm_campaign=footer-loop-engineering-orange-book), sea creatures by color and type · [All projects](https://www.huasheng.ai/works/?utm_source=github&utm_medium=readme&utm_campaign=footer-loop-engineering-orange-book)
+
+
+## Git Hooks
+
+loop-engineering-orange-book uses [pre-commit](https://pre-commit.com/) to run checks before every commit.
+
+### Install
+```bash
+# Install pre-commit (one-time)
+pip install pre-commit
+
+# Install hooks into your repo
+pre-commit install
+pre-commit install --hook-type commit-msg
+```
+
+### What the hooks run
+| Hook | Stage | What it does |
+|------|-------|-------------|
+| Spotless | pre-commit | Auto-format Java/Kotlin |
+| Checkstyle | pre-commit | Enforce style rules |
+| ktlint | pre-commit | Kotlin style check |
+| Conventional Commit | commit-msg | Validate commit format |
+
+### Skip a hook (emergency only)
+```bash
+git commit --no-verify -m 'fix: hotfix production'
+```
